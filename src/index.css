@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #0B0D12;
+  --color-charcoal: #151922;
+  --color-slate-card: #1C2330;
+  --color-gold: #C9A45C;
+  --color-gold-bright: #DFBE7B;
+  --color-ivory: #F5F5F5;
+  --color-mist: #A1A8B3;
+  --color-crimson: #C94C4C;
+  --color-emerald-case: #4CAF83;
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0B0D12;
+    color: #F5F5F5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #C9A45C;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cinematic slow fog drift for title backdrop */
+@keyframes fogDriftA {
+  0% { transform: translate3d(-4%, 0, 0) scale(1.06); opacity: 0.24; }
+  50% { transform: translate3d(4%, -1.5%, 0) scale(1.1); opacity: 0.36; }
+  100% { transform: translate3d(-4%, 0, 0) scale(1.06); opacity: 0.24; }
+}
+
+@keyframes fogDriftB {
+  0% { transform: translate3d(3%, 1%, 0) scale(1.05); opacity: 0.16; }
+  50% { transform: translate3d(-3%, -1%, 0) scale(1.09); opacity: 0.28; }
+  100% { transform: translate3d(3%, 1%, 0) scale(1.05); opacity: 0.16; }
+}
+
+@keyframes subtlePan {
+  0% { transform: scale(1.04) translate3d(0%, 0%, 0); }
+  50% { transform: scale(1.08) translate3d(-1.2%, -0.6%, 0); }
+  100% { transform: scale(1.04) translate3d(0%, 0%, 0); }
+}
+
+.animate-fog-a {
+  animation: fogDriftA 22s ease-in-out infinite;
+}
+
+.animate-fog-b {
+  animation: fogDriftB 28s ease-in-out infinite;
+}
+
+.animate-subtle-pan {
+  animation: subtlePan 36s ease-in-out infinite;
+}
+
+/* Subtle film grain texture */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Refined dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0D12;
+}
+::-webkit-scrollbar-thumb {
+  background: #273041;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3A465E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fog-a,
+  .animate-fog-b,
+  .animate-subtle-pan {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
